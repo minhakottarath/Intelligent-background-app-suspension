@@ -26,13 +26,18 @@ This is an isolated Testing Utility designed to safely verify the application.
 *   It intentionally locks into a heavy mathematical loop (`math.sqrt`) to artificially consume CPU power and prints a continuous counter to the console.
 *   **Usage:** Run this script to generate a workload, then run Guardian Suspender. When suspended, the console output and CPU usage will completely stop, proving that the suspension mechanics work perfectly without risking real user applications during testing.
 
-### 3. `process_metrics.csv`
+### 3. `seed_data.py`
+A helpful utility script for the Machine Learning system.
+*   Instead of waiting days for the app to collect enough real data to train the AI, running this script instantly generates hundreds of rows of realistic dummy data (simulated office hour patterns) and writes it to the CSV.
+*   **Usage:** Run `python seed_data.py` to instantly populate the database so you can test the "Smart ML" training feature immediately after installation.
+
+### 4. `process_metrics.csv`
 This is the Database for the Machine Learning component.
 *   A raw data file generated automatically when the "Data Log" switch is enabled in the UI.
 *   It records historical metrics of processes including: Timestamp, Time of Day, Process ID, Process Name, CPU %, Memory %, and Active/Idle Status.
 *   **Usage:** When you click the "**🎓 Train**" button, Pandas feeds this file to `scikit-learn` to train the prediction model on your unique system patterns.
 
-### 4. `requirements.txt`
+### 5. `requirements.txt`
 The Package Environment instruction file.
 *   Tells `pip` exactly which third-party libraries (and their versions) are required to run the project.
 *   Includes packages like: `psutil`, `customtkinter`, `pandas`, `scikit-learn`, `joblib`, and `matplotlib`.
